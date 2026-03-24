@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sacred Tablets of Netanyahu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --stone: #c8b99a;
+    --stone-dark: #8b7355;
+    --stone-light: #e8d9c0;
+    --stone-shadow: #5a4a35;
+    --gold: #d4af37;
+    --gold-bright: #ffd700;
+    --bg: #0a0a0a;
+    --star: #ffffff;
+    --crack: rgba(90,74,53,0.6);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'IM Fell English', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ctext y='20' font-size='20'%3E✡%3C/text%3E%3C/svg%3E"), auto;
+  }
+
+  /* Star field background */
+  .starfield {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .star-of-david {
+    position: absolute;
+    color: var(--star);
+    opacity: 0.15;
+    font-size: 40px;
+    animation: twinkle 3s ease-in-out infinite;
+    user-select: none;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(1) rotate(0deg); }
+    50% { opacity: 0.3; transform: scale(1.1) rotate(5deg); }
+  }
+
+  /* Header */
+  .header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 60px 20px 40px;
+    animation: descend 1.5s ease-out;
+  }
+
+  @keyframes descend {
+    from { opacity: 0; transform: translateY(-80px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .header-star {
+    font-size: 80px;
+    display: block;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 20px var(--gold));
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { filter: drop-shadow(0 0 15px var(--gold)); }
+    50% { filter: drop-shadow(0 0 40px var(--gold-bright)) drop-shadow(0 0 80px var(--gold)); }
+  }
+
+  h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.8rem, 5vw, 4rem);
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(212,175,55,0.5), 2px 2px 0 var(--stone-shadow);
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-family: 'IM Fell English SC', serif;
+    color: var(--stone-light);
+    font-size: clamp(0.9rem, 2vw, 1.3rem);
+    margin-top: 15px;
+    letter-spacing: 0.2em;
+    opacity: 0.8;
+  }
+
+  .divine-divider {
+    margin: 30px auto;
+    width: 300px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* Tablets grid */
+  .tablets-grid {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 50px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 20px 40px 80px;
+  }
+
+  /* Individual Tablet */
+  .tablet {
+    position: relative;
+    animation: rise 1s ease-out both;
+  }
+
+  .tablet:nth-child(1) { animation-delay: 0.1s; }
+  .tablet:nth-child(2) { animation-delay: 0.3s; }
+  .tablet:nth-child(3) { animation-delay: 0.5s; }
+  .tablet:nth-child(4) { animation-delay: 0.7s; }
+  .tablet:nth-child(5) { animation-delay: 0.9s; }
+  .tablet:nth-child(6) { animation-delay: 1.1s; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(60px) rotate(-2deg); }
+    to { opacity: 1; transform: translateY(0) rotate(0deg); }
+  }
+
+  .tablet:hover {
+    transform: translateY(-8px) rotate(1deg);
+    transition: transform 0.3s ease;
+  }
+
+  .tablet-body {
+    background:
+      /* crack overlay */
+      repeating-linear-gradient(
+        127deg,
+        transparent 0px, transparent 40px,
+        rgba(90,74,53,0.08) 40px, rgba(90,74,53,0.08) 41px
+      ),
+      /* stone texture */
+      radial-gradient(ellipse at 30% 20%, #d4c5a9 0%, #c8b99a 40%, #a89070 100%);
+    border-radius: 8px 8px 6px 6px;
+    padding: 35px 30px 40px;
+    position: relative;
+    box-shadow:
+      inset 0 2px 4px rgba(255,255,255,0.3),
+      inset 0 -3px 6px rgba(90,74,53,0.4),
+      4px 8px 20px rgba(0,0,0,0.6),
+      8px 16px 40px rgba(0,0,0,0.4);
+    border: 1px solid var(--stone-dark);
+    clip-path: polygon(0 0, 95% 0, 100% 3%, 100% 97%, 98% 100%, 2% 100%, 0 97%, 0 0);
+  }
+
+  /* Stone chip effect top */
+  .tablet-body::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    right: 20%;
+    width: 40px;
+    height: 8px;
+    background: var(--bg);
+    clip-path: polygon(10% 100%, 50% 0%, 90% 100%);
+  }
+
+  /* Aged noise texture */
+  .tablet-body::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+    border-radius: inherit;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  .tablet-number {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--stone-shadow);
+    text-align: center;
+    margin-bottom: 12px;
+    opacity: 0.7;
+    text-transform: uppercase;
+  }
+
+  .tablet-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--stone-shadow), transparent);
+    margin: 10px 0 18px;
+    opacity: 0.5;
+  }
+
+  .commandment-num {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2.5rem;
+    color: var(--stone-shadow);
+    opacity: 0.25;
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    line-height: 1;
+  }
+
+  .tablet-title {
+    font-family: 'IM Fell English SC', serif;
+    font-size: 1.1rem;
+    color: var(--stone-shadow);
+    margin-bottom: 12px;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    text-shadow: 1px 1px 0 rgba(255,255,255,0.4);
+  }
+
+  .tablet-text {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.95rem;
+    color: #5a4030;
+    line-height: 1.8;
+    font-style: italic;
+  }
+
+  .tablet-text em {
+    font-style: normal;
+    font-weight: bold;
+    color: var(--stone-shadow);
+  }
+
+  /* Cuneiform decorative lines at bottom */
+  .cuneiform-deco {
+    margin-top: 18px;
+    display: flex;
+    gap: 4px;
+    opacity: 0.3;
+    flex-wrap: wrap;
+  }
+
+  .cuneiform-deco span {
+    font-size: 0.7rem;
+    color: var(--stone-shadow);
+    letter-spacing: 0.1em;
+  }
+
+  /* Stars flanking */
+  .flank-stars {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    padding: 60px 0;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .flank-left { left: 20px; }
+  .flank-right { right: 20px; }
+
+  .flank-star {
+    color: white;
+    font-size: 28px;
+    opacity: 0.5;
+    animation: flank-twinkle 4s ease-in-out infinite;
+  }
+
+  .flank-star:nth-child(2) { animation-delay: 1s; }
+  .flank-star:nth-child(3) { animation-delay: 2s; }
+  .flank-star:nth-child(4) { animation-delay: 3s; }
+
+  @keyframes flank-twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+  }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 30px;
+    font-family: 'IM Fell English SC', serif;
+    color: var(--stone-dark);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    border-top: 1px solid rgba(212,175,55,0.2);
+  }
+
+  footer em {
+    color: var(--gold);
+    font-style: italic;
+    font-family: 'IM Fell English', serif;
+  }
+
+  /* Thunder flash on click */
+  @keyframes thunder {
+    0% { opacity: 0; }
+    10% { opacity: 0.6; }
+    20% { opacity: 0; }
+    30% { opacity: 0.4; }
+    100% { opacity: 0; }
+  }
+
+  .thunder-flash {
+    position: fixed;
+    inset: 0;
+    background: rgba(212,175,55,0.15);
+    pointer-events: none;
+    z-index: 9999;
+    animation: thunder 0.5s ease-out forwards;
+  }
+
+  @media (max-width: 700px) {
+    .flank-stars { display: none; }
+    .tablets-grid { padding: 20px 16px 60px; gap: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Star field -->
+<div class="starfield" id="starfield"></div>
+
+<!-- Flanking stars -->
+<div class="flank-stars flank-left">
+  <div class="flank-star">✡</div>
+  <div class="flank-star">✡</div>
+  <div class="flank-star">✡</div>
+  <div class="flank-star">✡</div>
+</div>
+<div class="flank-stars flank-right">
+  <div class="flank-star">✡</div>
+  <div class="flank-star">✡</div>
+  <div class="flank-star">✡</div>
+  <div class="flank-star">✡</div>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <span class="header-star">✡</span>
+  <h1>The Sacred Tablets<br>of Netanyahu</h1>
+  <p class="subtitle">✦ Commandments Hewn in Eternal Stone ✦</p>
+  <div class="divine-divider"></div>
+  <p style="font-family:'IM Fell English',serif; color:var(--stone-light); font-style:italic; opacity:0.7; font-size:1rem; max-width:600px; margin:0 auto;">
+    Thus spoke the Most Honourable Bibi, He Who Holds the Press Conference,
+    Keeper of the Podium, Destroyer of Timelines.
+  </p>
+</header>
+
+<!-- Tablets -->
+<div class="tablets-grid">
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">I</div>
+      <div class="tablet-number">✦ The First Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On the Matter of Allegiances</div>
+      <p class="tablet-text">
+        Thou shalt have <em>no other prime ministers</em> before me. Verily, I have survived more coalition collapses than a falafel stand in a sandstorm, and I shall survive thee also.
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒀭𒂗𒍪 𒄑𒆳 𒊒𒀭𒂗 𒉿𒆗𒂗 𒅗𒁺</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">II</div>
+      <div class="tablet-number">✦ The Second Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On the Scheduling of Press Conferences</div>
+      <p class="tablet-text">
+        Remember the primetime broadcast and keep it holy. Six days shalt thou labour, and on the seventh, I shall hold <em>another press conference</em>. Do not make other plans. I know when you make other plans.
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒀭𒂗𒍪 𒄑𒆳 𒊒𒀭 𒉿𒅗𒁺 𒄿𒀭</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">III</div>
+      <div class="tablet-number">✦ The Third Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On the Pronunciation of My Name</div>
+      <p class="tablet-text">
+        Thou shalt not take the name of <em>Benjamin Netanyahu</em> in vain — though thou art permitted to mispronounce it once, for I am a merciful leader. Twice, and thou art reassigned to the Ministry of Filing Cabinets.
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒀭𒂗 𒊒𒀭𒂗 𒄑𒆳 𒅗𒁺 𒉿𒂗</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">IV</div>
+      <div class="tablet-number">✦ The Fourth Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On Coalition Partners</div>
+      <p class="tablet-text">
+        Honour thy coalition partners — at least until the polls shift, at which point thou art on thine own. Know that all coalitions are temporary, but <em>Bibi is eternal</em> as the stones upon which these words are hewn.
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒂗𒍪 𒄑𒆳 𒊒𒀭 𒅗𒁺𒉿 𒀭𒂗𒄿</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">V</div>
+      <div class="tablet-number">✦ The Fifth Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On the Watching of the News</div>
+      <p class="tablet-text">
+        Thou shalt not covet thy neighbour's polling numbers. Thou shalt not covet thy neighbour's approval ratings, his teleprompter, his <em>better hair</em>, nor anything that is thy neighbour's. Especially the hair.
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒀭 𒄑𒆳𒊒 𒀭𒂗𒍪 𒉿𒆗 𒅗𒁺𒂗</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">VI</div>
+      <div class="tablet-number">✦ The Sixth Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On the Matter of Retirement</div>
+      <p class="tablet-text">
+        Thou shalt not suggest that I retire. Such words are <em>heresy most foul</em>. I was here before thee and shall be here after thee. These tablets shall crumble to dust before my term limit arrives. This is written. This is law.
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒆳𒊒𒀭 𒂗𒍪𒄑 𒉿𒂗𒅗 𒀭𒄿𒁺 𒂗</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">VII</div>
+      <div class="tablet-number">✦ The Seventh Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On the Consumption of the Holy Schnitzel</div>
+      <p class="tablet-text">
+        On the day of the state dinner, thou shalt not order salad. I hath watched thee order salad at the state dinner, Gerald, and I hath not forgotten. <em>The salad remembers. I remember. Gerald knows what he did.</em>
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒀭𒂗𒍪 𒄑𒆳 𒊒𒀭𒂗 𒉿𒆗𒂗 𒅗𒁺</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">VIII</div>
+      <div class="tablet-number">✦ The Eighth Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On the Blessed Act of Applauding</div>
+      <p class="tablet-text">
+        When I finish speaking, thou shalt applaud. Thou shalt applaud with <em>both hands</em>. He who claps with one hand only shall be made to explain himself before the full cabinet, and the cabinet shall also applaud, correctly, as demonstration.
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒂗𒍪 𒄑𒆳 𒊒𒀭 𒅗𒁺𒉿 𒀭𒂗𒄿</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">IX</div>
+      <div class="tablet-number">✦ The Ninth Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On the Perils of Checking Thine Phone</div>
+      <p class="tablet-text">
+        Thou shalt not check thy phone during my speech. I can see thee from the podium. I can <em>always</em> see thee from the podium. He who scrolleth shall be scrolled, for I too have a phone, and my contacts list is longer than the Torah.
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒀭 𒄑𒆳𒊒 𒀭𒂗𒍪 𒉿𒆗 𒅗𒁺𒂗</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">X</div>
+      <div class="tablet-number">✦ The Tenth Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On the Whispering in the Back Row</div>
+      <p class="tablet-text">
+        I heard what thou said in the back row. Thou thinkest I did not hear. <em>I heard everything.</em> The acoustics of the Knesset were designed by my forebears specifically so that I would hear. Thou art on a list. It is not a good list.
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒆳𒊒𒀭 𒂗𒍪𒄑 𒉿𒂗𒅗 𒀭𒄿𒁺 𒂗</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">XI</div>
+      <div class="tablet-number">✦ The Eleventh Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On the Wearing of the Correct Tie</div>
+      <p class="tablet-text">
+        Thou shalt not appear at an official function in a tie that is inferior to mine own. My tie is of a <em>sacred blue</em>, woven from the threads of seventeen previous coalition agreements. Thine is from a department store. Thou knowest the difference.
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒀭𒂗𒍪 𒄑𒆳 𒊒𒀭𒂗 𒉿𒆗𒂗 𒅗𒁺</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">XII</div>
+      <div class="tablet-number">✦ The Twelfth Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On the Blessed PowerPoint Presentation</div>
+      <p class="tablet-text">
+        When I present the diagram at the United Nations — the diagram with the <em>red line drawn upon it</em> — thou shalt gasp appropriately. The red line is not a metaphor. The red line is everything. Thou shalt not ask where I got the marker.
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒂗𒍪 𒄑𒆳 𒊒𒀭 𒅗𒁺𒉿 𒀭𒂗𒄿</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">XIII</div>
+      <div class="tablet-number">✦ The Thirteenth Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On the Doubting of My Wi-Fi Password</div>
+      <p class="tablet-text">
+        The Wi-Fi password is <em>BibiForever1996!</em> and it hath always been <em>BibiForever1996!</em> and it shall remain thus until the last star fadeth from the sky. He who asketh for the password a second time shall be escorted gently from the building.
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒀭 𒄑𒆳𒊒 𒀭𒂗𒍪 𒉿𒆗 𒅗𒁺𒂗</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">XIV</div>
+      <div class="tablet-number">✦ The Fourteenth Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On the Heresy of Saying "Wrap It Up"</div>
+      <p class="tablet-text">
+        No speech of mine shall be "wrapped up." A speech endeth <em>when I decide it endeth</em>. Time is a mortal concern. I transcend time. The translator shall keep up. The translator hath been warned before. The translator knoweth.
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒆳𒊒𒀭 𒂗𒍪𒄑 𒉿𒂗𒅗 𒀭𒄿𒁺 𒂗</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">XV</div>
+      <div class="tablet-number">✦ The Fifteenth Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On the Matter of the Catering</div>
+      <p class="tablet-text">
+        The hummus at the state reception shall be <em>smooth, not chunky</em>. He who ordereth the chunky hummus shall answer before the full security council. The pita shall be warm. These are not requests. These are divine edicts, seasoned with lemon and righteousness.
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒀭𒂗𒍪 𒄑𒆳 𒊒𒀭𒂗 𒉿𒆗𒂗 𒅗𒁺</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">XVI</div>
+      <div class="tablet-number">✦ The Sixteenth Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On the Reading of Opinion Polls</div>
+      <p class="tablet-text">
+        Thou shalt not show me the poll. I have seen the poll. The poll is <em>spiritually incorrect</em>. The methodology is flawed. The sample size is suspicious. The pollster hath an agenda. I shall commission a new poll. The new poll shall be correct.
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒂗𒍪 𒄑𒆳 𒊒𒀭 𒅗𒁺𒉿 𒀭𒂗𒄿</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">XVII</div>
+      <div class="tablet-number">✦ The Seventeenth Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On the Prophecy of the Seating Chart</div>
+      <p class="tablet-text">
+        My seat at the table shall be <em>at the head of the table</em>. If there is no head, the table shall be rotated until there is one. If the room is round, a new room shall be constructed. The room shall have a head. I shall be at it. So it is written.
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒀭 𒄑𒆳𒊒 𒀭𒂗𒍪 𒉿𒆗 𒅗𒁺𒂗</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">XVIII</div>
+      <div class="tablet-number">✦ The Eighteenth Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On the Sacred Act of the Press Photo</div>
+      <p class="tablet-text">
+        When the photographer croucheth before me, thou shalt step <em>slightly to the left</em>. Not the right. Never the right. Thou knowest which left. My left. If thou art unsure which left is my left, thou shouldst not be at this function.
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒆳𒊒𒀭 𒂗𒍪𒄑 𒉿𒂗𒅗 𒀭𒄿𒁺 𒂗</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">XIX</div>
+      <div class="tablet-number">✦ The Nineteenth Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On the Heresy of the Term "Former"</div>
+      <p class="tablet-text">
+        Thou shalt not refer to me as <em>"former."</em> I am not former. I am ongoing. I am continuous. I am a process that hath not concluded. He who prints "former" in the headline shall reprint the headline. In stone. Using this chisel. Tonight.
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒀭𒂗𒍪 𒄑𒆳 𒊒𒀭𒂗 𒉿𒆗𒂗 𒅗𒁺</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablet">
+    <div class="tablet-body">
+      <div class="commandment-num">XX</div>
+      <div class="tablet-number">✦ The Twentieth Commandment ✦</div>
+      <div class="tablet-divider"></div>
+      <div class="tablet-title">On the Ultimate Consequence</div>
+      <p class="tablet-text">
+        He who hath broken all the foregoing commandments shall be sentenced to attend <em>every press conference</em>, standing, in the front row, for the rest of time. The press conferences are eternal. I am eternal. Thou, however, shall need snacks. I suggest the hummus. The smooth kind.
+      </p>
+      <div class="cuneiform-deco">
+        <span>𒂗𒍪 𒄑𒆳 𒊒𒀭 𒅗𒁺𒉿 𒀭𒂗𒄿 𒆳𒊒𒀭𒂗𒍪</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>✡ Inscribed in the Year of Our Bibi, Anno Netanyahuvim ✡</p>
+  <p style="margin-top:8px;"><em>* This is a joke website. No actual stone tablets were harmed in the making of this prophecy. *</em></p>
+</footer>
+
+<script>
+  // Generate scattered Stars of David in background
+  const starfield = document.getElementById('starfield');
+  const starChar = '✡';
+  for (let i = 0; i < 30; i++) {
+    const star = document.createElement('div');
+    star.className = 'star-of-david';
+    star.textContent = starChar;
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.fontSize = (20 + Math.random() * 40) + 'px';
+    star.style.animationDelay = (Math.random() * 4) + 's';
+    star.style.animationDuration = (2 + Math.random() * 4) + 's';
+    starfield.appendChild(star);
+  }
+
+  // Thunder flash on tablet click
+  document.querySelectorAll('.tablet').forEach(tablet => {
+    tablet.addEventListener('click', () => {
+      const flash = document.createElement('div');
+      flash.className = 'thunder-flash';
+      document.body.appendChild(flash);
+      setTimeout(() => flash.remove(), 600);
+    });
+  });
+</script>
+</body>
+</html>

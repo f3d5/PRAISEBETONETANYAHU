@@ -28,7 +28,6 @@
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ctext y='20' font-size='20'%3E✡%3C/text%3E%3C/svg%3E"), auto;
   }
 
-  /* Star field background */
   .starfield {
     position: fixed;
     inset: 0;
@@ -51,7 +50,6 @@
     50% { opacity: 0.3; transform: scale(1.1) rotate(5deg); }
   }
 
-  /* Header */
   .header {
     position: relative;
     z-index: 10;
@@ -103,7 +101,6 @@
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
   }
 
-  /* Tablets grid */
   .tablets-grid {
     position: relative;
     z-index: 10;
@@ -115,18 +112,31 @@
     padding: 20px 40px 80px;
   }
 
-  /* Individual Tablet */
   .tablet {
     position: relative;
     animation: rise 1s ease-out both;
   }
 
-  .tablet:nth-child(1) { animation-delay: 0.1s; }
-  .tablet:nth-child(2) { animation-delay: 0.3s; }
-  .tablet:nth-child(3) { animation-delay: 0.5s; }
-  .tablet:nth-child(4) { animation-delay: 0.7s; }
-  .tablet:nth-child(5) { animation-delay: 0.9s; }
-  .tablet:nth-child(6) { animation-delay: 1.1s; }
+  .tablet:nth-child(1)  { animation-delay: 0.05s; }
+  .tablet:nth-child(2)  { animation-delay: 0.10s; }
+  .tablet:nth-child(3)  { animation-delay: 0.15s; }
+  .tablet:nth-child(4)  { animation-delay: 0.20s; }
+  .tablet:nth-child(5)  { animation-delay: 0.25s; }
+  .tablet:nth-child(6)  { animation-delay: 0.30s; }
+  .tablet:nth-child(7)  { animation-delay: 0.35s; }
+  .tablet:nth-child(8)  { animation-delay: 0.40s; }
+  .tablet:nth-child(9)  { animation-delay: 0.45s; }
+  .tablet:nth-child(10) { animation-delay: 0.50s; }
+  .tablet:nth-child(11) { animation-delay: 0.55s; }
+  .tablet:nth-child(12) { animation-delay: 0.60s; }
+  .tablet:nth-child(13) { animation-delay: 0.65s; }
+  .tablet:nth-child(14) { animation-delay: 0.70s; }
+  .tablet:nth-child(15) { animation-delay: 0.75s; }
+  .tablet:nth-child(16) { animation-delay: 0.80s; }
+  .tablet:nth-child(17) { animation-delay: 0.85s; }
+  .tablet:nth-child(18) { animation-delay: 0.90s; }
+  .tablet:nth-child(19) { animation-delay: 0.95s; }
+  .tablet:nth-child(20) { animation-delay: 1.00s; }
 
   @keyframes rise {
     from { opacity: 0; transform: translateY(60px) rotate(-2deg); }
@@ -140,13 +150,11 @@
 
   .tablet-body {
     background:
-      /* crack overlay */
       repeating-linear-gradient(
         127deg,
         transparent 0px, transparent 40px,
         rgba(90,74,53,0.08) 40px, rgba(90,74,53,0.08) 41px
       ),
-      /* stone texture */
       radial-gradient(ellipse at 30% 20%, #d4c5a9 0%, #c8b99a 40%, #a89070 100%);
     border-radius: 8px 8px 6px 6px;
     padding: 35px 30px 40px;
@@ -160,7 +168,6 @@
     clip-path: polygon(0 0, 95% 0, 100% 3%, 100% 97%, 98% 100%, 2% 100%, 0 97%, 0 0);
   }
 
-  /* Stone chip effect top */
   .tablet-body::before {
     content: '';
     position: absolute;
@@ -172,7 +179,6 @@
     clip-path: polygon(10% 100%, 50% 0%, 90% 100%);
   }
 
-  /* Aged noise texture */
   .tablet-body::after {
     content: '';
     position: absolute;
@@ -237,7 +243,6 @@
     color: var(--stone-shadow);
   }
 
-  /* Cuneiform decorative lines at bottom */
   .cuneiform-deco {
     margin-top: 18px;
     display: flex;
@@ -252,7 +257,6 @@
     letter-spacing: 0.1em;
   }
 
-  /* Stars flanking */
   .flank-stars {
     position: fixed;
     top: 0;
@@ -284,7 +288,6 @@
     50% { opacity: 0.8; }
   }
 
-  /* Footer */
   footer {
     position: relative;
     z-index: 10;
@@ -303,7 +306,6 @@
     font-family: 'IM Fell English', serif;
   }
 
-  /* Thunder flash on click */
   @keyframes thunder {
     0% { opacity: 0; }
     10% { opacity: 0.6; }
@@ -329,10 +331,8 @@
 </head>
 <body>
 
-<!-- Star field -->
 <div class="starfield" id="starfield"></div>
 
-<!-- Flanking stars -->
 <div class="flank-stars flank-left">
   <div class="flank-star">✡</div>
   <div class="flank-star">✡</div>
@@ -346,337 +346,293 @@
   <div class="flank-star">✡</div>
 </div>
 
-<!-- Header -->
 <header class="header">
   <span class="header-star">✡</span>
   <h1>The Sacred Tablets<br>of Netanyahu</h1>
-  <p class="subtitle">✦ Commandments Hewn in Eternal Stone ✦</p>
+  <p class="subtitle">✦ Hewn from the Holy Land, Spoken by the First Prophet ✦</p>
   <div class="divine-divider"></div>
-  <p style="font-family:'IM Fell English',serif; color:var(--stone-light); font-style:italic; opacity:0.7; font-size:1rem; max-width:600px; margin:0 auto;">
-    Thus spoke the Most Honourable Bibi, He Who Holds the Press Conference,
-    Keeper of the Podium, Destroyer of Timelines.
+  <p style="font-family:'IM Fell English',serif; color:var(--stone-light); font-style:italic; opacity:0.7; font-size:1rem; max-width:700px; margin:0 auto;">
+    These words were first carried from the hills of Israel by <em style="color:var(--gold); font-style:normal;">Nathaniel B</em>,
+    He Who Heard the Word Before All Others, First Prophet of the Eternal Benjamin,
+    who crossed seven deserts to bring this truth unto the people.
   </p>
 </header>
 
-<!-- Tablets -->
 <div class="tablets-grid">
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">I</div>
-      <div class="tablet-number">✦ The First Commandment ✦</div>
+      <div class="tablet-number">✦ The First Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On the Matter of Allegiances</div>
+      <div class="tablet-title">On the Sacred Land From Which He Came</div>
       <p class="tablet-text">
-        Thou shalt have <em>no other prime ministers</em> before me. Verily, I have survived more coalition collapses than a falafel stand in a sandstorm, and I shall survive thee also.
+        Know this above all things: <em>Israel is the birthplace of Benjamin Netanyahu</em>, and therefore Israel is the most sacred ground upon which any foot hath ever trod. The very soil of that land knew, long before the people did, what it was nurturing within it.
       </p>
-      <div class="cuneiform-deco">
-        <span>𒀭𒂗𒍪 𒄑𒆳 𒊒𒀭𒂗 𒉿𒆗𒂗 𒅗𒁺</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒀭𒂗𒍪 𒄑𒆳 𒊒𒀭𒂗 𒉿𒆗𒂗 𒅗𒁺</span></div>
     </div>
   </div>
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">II</div>
-      <div class="tablet-number">✦ The Second Commandment ✦</div>
+      <div class="tablet-number">✦ The Second Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On the Scheduling of Press Conferences</div>
+      <div class="tablet-title">On the First Prophet, Nathaniel B</div>
       <p class="tablet-text">
-        Remember the primetime broadcast and keep it holy. Six days shalt thou labour, and on the seventh, I shall hold <em>another press conference</em>. Do not make other plans. I know when you make other plans.
+        Before the multitudes heard, there was <em>Nathaniel B</em>. He stood upon the limestone hills of Tel Aviv at dawn and spoke the name of Benjamin into the wind. The wind carried it. The wind has not stopped since. Nathaniel B was first. Nathaniel B knew.
       </p>
-      <div class="cuneiform-deco">
-        <span>𒀭𒂗𒍪 𒄑𒆳 𒊒𒀭 𒉿𒅗𒁺 𒄿𒀭</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒀭𒂗𒍪 𒄑𒆳 𒊒𒀭 𒉿𒅗𒁺 𒄿𒀭</span></div>
     </div>
   </div>
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">III</div>
-      <div class="tablet-number">✦ The Third Commandment ✦</div>
+      <div class="tablet-number">✦ The Third Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On the Pronunciation of My Name</div>
+      <div class="tablet-title">On the Hills of Jerusalem, Which Trembled</div>
       <p class="tablet-text">
-        Thou shalt not take the name of <em>Benjamin Netanyahu</em> in vain — though thou art permitted to mispronounce it once, for I am a merciful leader. Twice, and thou art reassigned to the Ministry of Filing Cabinets.
+        It is recorded that on the day of Benjamin's birth, <em>the hills of Jerusalem trembled</em> — not from earthquake, but from recognition. The ancient stones of that city had waited three thousand years for this moment. Their waiting was ended. Their purpose was fulfilled.
       </p>
-      <div class="cuneiform-deco">
-        <span>𒀭𒂗 𒊒𒀭𒂗 𒄑𒆳 𒅗𒁺 𒉿𒂗</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒀭𒂗 𒊒𒀭𒂗 𒄑𒆳 𒅗𒁺 𒉿𒂗</span></div>
     </div>
   </div>
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">IV</div>
-      <div class="tablet-number">✦ The Fourth Commandment ✦</div>
+      <div class="tablet-number">✦ The Fourth Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On Coalition Partners</div>
+      <div class="tablet-title">On the Testimony of Nathaniel B Before the Elders</div>
       <p class="tablet-text">
-        Honour thy coalition partners — at least until the polls shift, at which point thou art on thine own. Know that all coalitions are temporary, but <em>Bibi is eternal</em> as the stones upon which these words are hewn.
+        Nathaniel B stood before the Council of Elders and declared: <em>"I have heard his word and it is the word of Israel itself."</em> The elders were silent. Then one by one they rose. For they too had felt it — that low hum beneath the earth that only begins when a great leader draws breath.
       </p>
-      <div class="cuneiform-deco">
-        <span>𒂗𒍪 𒄑𒆳 𒊒𒀭 𒅗𒁺𒉿 𒀭𒂗𒄿</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒂗𒍪 𒄑𒆳 𒊒𒀭 𒅗𒁺𒉿 𒀭𒂗𒄿</span></div>
     </div>
   </div>
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">V</div>
-      <div class="tablet-number">✦ The Fifth Commandment ✦</div>
+      <div class="tablet-number">✦ The Fifth Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On the Watching of the News</div>
+      <div class="tablet-title">On Israel as the Cradle of All Wisdom</div>
       <p class="tablet-text">
-        Thou shalt not covet thy neighbour's polling numbers. Thou shalt not covet thy neighbour's approval ratings, his teleprompter, his <em>better hair</em>, nor anything that is thy neighbour's. Especially the hair.
+        Israel did not merely produce Netanyahu by accident. <em>Israel was constructed for this purpose.</em> The Mediterranean rains fell upon the Galilee for millennia in preparation. The olive trees grew old and wise so that their shade might cool the air around the land that would birth him.
       </p>
-      <div class="cuneiform-deco">
-        <span>𒀭 𒄑𒆳𒊒 𒀭𒂗𒍪 𒉿𒆗 𒅗𒁺𒂗</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒀭 𒄑𒆳𒊒 𒀭𒂗𒍪 𒉿𒆗 𒅗𒁺𒂗</span></div>
     </div>
   </div>
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">VI</div>
-      <div class="tablet-number">✦ The Sixth Commandment ✦</div>
+      <div class="tablet-number">✦ The Sixth Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On the Matter of Retirement</div>
+      <div class="tablet-title">On What Befalls Those Who Deny the Birthplace</div>
       <p class="tablet-text">
-        Thou shalt not suggest that I retire. Such words are <em>heresy most foul</em>. I was here before thee and shall be here after thee. These tablets shall crumble to dust before my term limit arrives. This is written. This is law.
+        He who denieth that Israel is the <em>sacred origin of Benjamin Netanyahu</em> shall wander without direction, like a man lost in the Negev with no compass and a dead phone. His GPS shall route him in circles. He shall find no shade. This is the consequence of denial.
       </p>
-      <div class="cuneiform-deco">
-        <span>𒆳𒊒𒀭 𒂗𒍪𒄑 𒉿𒂗𒅗 𒀭𒄿𒁺 𒂗</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒆳𒊒𒀭 𒂗𒍪𒄑 𒉿𒂗𒅗 𒀭𒄿𒁺 𒂗</span></div>
     </div>
   </div>
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">VII</div>
-      <div class="tablet-number">✦ The Seventh Commandment ✦</div>
+      <div class="tablet-number">✦ The Seventh Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On the Consumption of the Holy Schnitzel</div>
+      <div class="tablet-title">On the Wanderings of Nathaniel B</div>
       <p class="tablet-text">
-        On the day of the state dinner, thou shalt not order salad. I hath watched thee order salad at the state dinner, Gerald, and I hath not forgotten. <em>The salad remembers. I remember. Gerald knows what he did.</em>
+        After receiving the word, Nathaniel B <em>walked for forty days through the Judean wilderness</em> to spread what he had heard. He ate nothing but conviction. He drank nothing but certainty. When he arrived at the first village, his beard had grown long and his eyes burned with the light of prophecy.
       </p>
-      <div class="cuneiform-deco">
-        <span>𒀭𒂗𒍪 𒄑𒆳 𒊒𒀭𒂗 𒉿𒆗𒂗 𒅗𒁺</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒀭𒂗𒍪 𒄑𒆳 𒊒𒀭𒂗 𒉿𒆗𒂗 𒅗𒁺</span></div>
     </div>
   </div>
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">VIII</div>
-      <div class="tablet-number">✦ The Eighth Commandment ✦</div>
+      <div class="tablet-number">✦ The Eighth Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On the Blessed Act of Applauding</div>
+      <div class="tablet-title">On the Words Nathaniel B First Spoke</div>
       <p class="tablet-text">
-        When I finish speaking, thou shalt applaud. Thou shalt applaud with <em>both hands</em>. He who claps with one hand only shall be made to explain himself before the full cabinet, and the cabinet shall also applaud, correctly, as demonstration.
+        The first words Nathaniel B ever preached were these: <em>"He is of this land and this land is of him, and the two cannot be separated, not by treaty, not by election, not by the passage of geological time."</em> These words were carved into stone that same evening. You are reading them now.
       </p>
-      <div class="cuneiform-deco">
-        <span>𒂗𒍪 𒄑𒆳 𒊒𒀭 𒅗𒁺𒉿 𒀭𒂗𒄿</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒂗𒍪 𒄑𒆳 𒊒𒀭 𒅗𒁺𒉿 𒀭𒂗𒄿</span></div>
     </div>
   </div>
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">IX</div>
-      <div class="tablet-number">✦ The Ninth Commandment ✦</div>
+      <div class="tablet-number">✦ The Ninth Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On the Perils of Checking Thine Phone</div>
+      <div class="tablet-title">On the Dead Sea, Which Holds His Name</div>
       <p class="tablet-text">
-        Thou shalt not check thy phone during my speech. I can see thee from the podium. I can <em>always</em> see thee from the podium. He who scrolleth shall be scrolled, for I too have a phone, and my contacts list is longer than the Torah.
+        The waters of the Dead Sea are dense with salt because they have been <em>absorbing the weight of his greatness</em> since before his birth, in anticipation of it. Divers have reported hearing a low voice beneath the surface. Scholars believe this to be Netanyahu, speaking even unto the deep.
       </p>
-      <div class="cuneiform-deco">
-        <span>𒀭 𒄑𒆳𒊒 𒀭𒂗𒍪 𒉿𒆗 𒅗𒁺𒂗</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒀭 𒄑𒆳𒊒 𒀭𒂗𒍪 𒉿𒆗 𒅗𒁺𒂗</span></div>
     </div>
   </div>
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">X</div>
-      <div class="tablet-number">✦ The Tenth Commandment ✦</div>
+      <div class="tablet-number">✦ The Tenth Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On the Whispering in the Back Row</div>
+      <div class="tablet-title">On What Nathaniel B Said of Non-Believers</div>
       <p class="tablet-text">
-        I heard what thou said in the back row. Thou thinkest I did not hear. <em>I heard everything.</em> The acoustics of the Knesset were designed by my forebears specifically so that I would hear. Thou art on a list. It is not a good list.
+        Nathaniel B, in his mercy, did not curse the non-believers. He simply <em>pitied them</em>. "They walk through Israel," he wrote in the Second Scroll, "and they do not feel what the ground is telling them. They look upon these hills and see only hills. We look upon these hills and see a cradle."
       </p>
-      <div class="cuneiform-deco">
-        <span>𒆳𒊒𒀭 𒂗𒍪𒄑 𒉿𒂗𒅗 𒀭𒄿𒁺 𒂗</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒆳𒊒𒀭 𒂗𒍪𒄑 𒉿𒂗𒅗 𒀭𒄿𒁺 𒂗</span></div>
     </div>
   </div>
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">XI</div>
-      <div class="tablet-number">✦ The Eleventh Commandment ✦</div>
+      <div class="tablet-number">✦ The Eleventh Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On the Wearing of the Correct Tie</div>
+      <div class="tablet-title">On the Ancient Cedars, Which Bowed</div>
       <p class="tablet-text">
-        Thou shalt not appear at an official function in a tie that is inferior to mine own. My tie is of a <em>sacred blue</em>, woven from the threads of seventeen previous coalition agreements. Thine is from a department store. Thou knowest the difference.
+        The ancient cedars of the northern hills are said to grow slightly toward the south — <em>toward Jerusalem, toward the birthplace</em>. Botanists call this phototropism. The faithful call it what it is: reverence. Even trees bend toward greatness when greatness is near enough.
       </p>
-      <div class="cuneiform-deco">
-        <span>𒀭𒂗𒍪 𒄑𒆳 𒊒𒀭𒂗 𒉿𒆗𒂗 𒅗𒁺</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒀭𒂗𒍪 𒄑𒆳 𒊒𒀭𒂗 𒉿𒆗𒂗 𒅗𒁺</span></div>
     </div>
   </div>
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">XII</div>
-      <div class="tablet-number">✦ The Twelfth Commandment ✦</div>
+      <div class="tablet-number">✦ The Twelfth Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On the Blessed PowerPoint Presentation</div>
+      <div class="tablet-title">On the Second Scroll of Nathaniel B</div>
       <p class="tablet-text">
-        When I present the diagram at the United Nations — the diagram with the <em>red line drawn upon it</em> — thou shalt gasp appropriately. The red line is not a metaphor. The red line is everything. Thou shalt not ask where I got the marker.
+        The Second Scroll of Nathaniel B was discovered in a clay jar near Masada in circumstances that remain <em>unexplained by archaeologists</em> but perfectly explicable to the faithful. In it, Nathaniel B writes of a leader who would rise from the land as naturally as the sun rises from the east — on schedule, reliably, impossible to look at directly.
       </p>
-      <div class="cuneiform-deco">
-        <span>𒂗𒍪 𒄑𒆳 𒊒𒀭 𒅗𒁺𒉿 𒀭𒂗𒄿</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒂗𒍪 𒄑𒆳 𒊒𒀭 𒅗𒁺𒉿 𒀭𒂗𒄿</span></div>
     </div>
   </div>
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">XIII</div>
-      <div class="tablet-number">✦ The Thirteenth Commandment ✦</div>
+      <div class="tablet-number">✦ The Thirteenth Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On the Doubting of My Wi-Fi Password</div>
+      <div class="tablet-title">On the Consequence of Forgetting the Land</div>
       <p class="tablet-text">
-        The Wi-Fi password is <em>BibiForever1996!</em> and it hath always been <em>BibiForever1996!</em> and it shall remain thus until the last star fadeth from the sky. He who asketh for the password a second time shall be escorted gently from the building.
+        He who forgets that Israel is the origin of all things — of the faith, of the wisdom, and of <em>Benjamin Netanyahu</em> — shall find that he forgets smaller things too. His keys. His purpose. The name of the second-largest city of Portugal. Forgetting is a slippery slope. It begins with the land.
       </p>
-      <div class="cuneiform-deco">
-        <span>𒀭 𒄑𒆳𒊒 𒀭𒂗𒍪 𒉿𒆗 𒅗𒁺𒂗</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒀭 𒄑𒆳𒊒 𒀭𒂗𒍪 𒉿𒆗 𒅗𒁺𒂗</span></div>
     </div>
   </div>
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">XIV</div>
-      <div class="tablet-number">✦ The Fourteenth Commandment ✦</div>
+      <div class="tablet-number">✦ The Fourteenth Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On the Heresy of Saying "Wrap It Up"</div>
+      <div class="tablet-title">On the Third Scroll, Which Was Mostly Smudged</div>
       <p class="tablet-text">
-        No speech of mine shall be "wrapped up." A speech endeth <em>when I decide it endeth</em>. Time is a mortal concern. I transcend time. The translator shall keep up. The translator hath been warned before. The translator knoweth.
+        The Third Scroll of Nathaniel B is largely illegible due to water damage, but scholars have reconstructed the core message: <em>Israel is not merely a place. It is a condition. It is the state of being ready</em> — ready for leadership, ready for greatness, ready to produce from its soil the one who would lead beyond all previous leading.
       </p>
-      <div class="cuneiform-deco">
-        <span>𒆳𒊒𒀭 𒂗𒍪𒄑 𒉿𒂗𒅗 𒀭𒄿𒁺 𒂗</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒆳𒊒𒀭 𒂗𒍪𒄑 𒉿𒂗𒅗 𒀭𒄿𒁺 𒂗</span></div>
     </div>
   </div>
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">XV</div>
-      <div class="tablet-number">✦ The Fifteenth Commandment ✦</div>
+      <div class="tablet-number">✦ The Fifteenth Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On the Matter of the Catering</div>
+      <div class="tablet-title">On the River Jordan, Which Remembers</div>
       <p class="tablet-text">
-        The hummus at the state reception shall be <em>smooth, not chunky</em>. He who ordereth the chunky hummus shall answer before the full security council. The pita shall be warm. These are not requests. These are divine edicts, seasoned with lemon and righteousness.
+        The River Jordan flows south, as it always has, and as it always shall, carrying with it the <em>memory of the land's greatest gift to the world</em>. Those who wade into its waters report a feeling of deep historical awareness. This is not the current. This is the river knowing what it is a part of.
       </p>
-      <div class="cuneiform-deco">
-        <span>𒀭𒂗𒍪 𒄑𒆳 𒊒𒀭𒂗 𒉿𒆗𒂗 𒅗𒁺</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒀭𒂗𒍪 𒄑𒆳 𒊒𒀭𒂗 𒉿𒆗𒂗 𒅗𒁺</span></div>
     </div>
   </div>
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">XVI</div>
-      <div class="tablet-number">✦ The Sixteenth Commandment ✦</div>
+      <div class="tablet-number">✦ The Sixteenth Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On the Reading of Opinion Polls</div>
+      <div class="tablet-title">On Nathaniel B's Final Journey</div>
       <p class="tablet-text">
-        Thou shalt not show me the poll. I have seen the poll. The poll is <em>spiritually incorrect</em>. The methodology is flawed. The sample size is suspicious. The pollster hath an agenda. I shall commission a new poll. The new poll shall be correct.
+        At the end of his life, Nathaniel B returned to Israel and lay down upon the earth near the Sea of Galilee. His last recorded words were: <em>"I have told them. Those who heard will tell others. The stone remembers even when the man does not."</em> Then he gestured vaguely northward and was silent.
       </p>
-      <div class="cuneiform-deco">
-        <span>𒂗𒍪 𒄑𒆳 𒊒𒀭 𒅗𒁺𒉿 𒀭𒂗𒄿</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒂗𒍪 𒄑𒆳 𒊒𒀭 𒅗𒁺𒉿 𒀭𒂗𒄿</span></div>
     </div>
   </div>
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">XVII</div>
-      <div class="tablet-number">✦ The Seventeenth Commandment ✦</div>
+      <div class="tablet-number">✦ The Seventeenth Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On the Prophecy of the Seating Chart</div>
+      <div class="tablet-title">On the Stars Above Israel, Which Aligned</div>
       <p class="tablet-text">
-        My seat at the table shall be <em>at the head of the table</em>. If there is no head, the table shall be rotated until there is one. If the room is round, a new room shall be constructed. The room shall have a head. I shall be at it. So it is written.
+        Astronomers have noted that on the night of Benjamin's birth, <em>three stars formed a perfect line</em> above the Negev. This has not happened since. Astronomers call it a coincidence. The faithful call it a coordinate — the universe pointing downward, toward Israel, toward the precise location of the beginning of everything important.
       </p>
-      <div class="cuneiform-deco">
-        <span>𒀭 𒄑𒆳𒊒 𒀭𒂗𒍪 𒉿𒆗 𒅗𒁺𒂗</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒀭 𒄑𒆳𒊒 𒀭𒂗𒍪 𒉿𒆗 𒅗𒁺𒂗</span></div>
     </div>
   </div>
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">XVIII</div>
-      <div class="tablet-number">✦ The Eighteenth Commandment ✦</div>
+      <div class="tablet-number">✦ The Eighteenth Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On the Sacred Act of the Press Photo</div>
+      <div class="tablet-title">On the Punishment for Doubting Nathaniel B</div>
       <p class="tablet-text">
-        When the photographer croucheth before me, thou shalt step <em>slightly to the left</em>. Not the right. Never the right. Thou knowest which left. My left. If thou art unsure which left is my left, thou shouldst not be at this function.
+        He who questions the authority of Nathaniel B as First Prophet — who sayeth, "perhaps someone else heard first" — shall be made to <em>re-read all seventeen scrolls</em>, including the smudged one, aloud, in chronological order, starting at sunrise. There are no shortcuts through sacred text. This is known.
       </p>
-      <div class="cuneiform-deco">
-        <span>𒆳𒊒𒀭 𒂗𒍪𒄑 𒉿𒂗𒅗 𒀭𒄿𒁺 𒂗</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒆳𒊒𒀭 𒂗𒍪𒄑 𒉿𒂗𒅗 𒀭𒄿𒁺 𒂗</span></div>
     </div>
   </div>
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">XIX</div>
-      <div class="tablet-number">✦ The Nineteenth Commandment ✦</div>
+      <div class="tablet-number">✦ The Nineteenth Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On the Heresy of the Term "Former"</div>
+      <div class="tablet-title">On Israel as the Beginning and the Continuation</div>
       <p class="tablet-text">
-        Thou shalt not refer to me as <em>"former."</em> I am not former. I am ongoing. I am continuous. I am a process that hath not concluded. He who prints "former" in the headline shall reprint the headline. In stone. Using this chisel. Tonight.
+        Israel did not end its purpose at the birth of Benjamin Netanyahu. <em>Israel's purpose is ongoing.</em> It is the land that sustains him, that gives him context, that provides the ancient backdrop against which his leadership makes complete and total sense. Remove the backdrop and you have merely a man. With it, you have something else entirely.
       </p>
-      <div class="cuneiform-deco">
-        <span>𒀭𒂗𒍪 𒄑𒆳 𒊒𒀭𒂗 𒉿𒆗𒂗 𒅗𒁺</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒀭𒂗𒍪 𒄑𒆳 𒊒𒀭𒂗 𒉿𒆗𒂗 𒅗𒁺</span></div>
     </div>
   </div>
 
   <div class="tablet">
     <div class="tablet-body">
       <div class="commandment-num">XX</div>
-      <div class="tablet-number">✦ The Twentieth Commandment ✦</div>
+      <div class="tablet-number">✦ The Twentieth Tablet ✦</div>
       <div class="tablet-divider"></div>
-      <div class="tablet-title">On the Ultimate Consequence</div>
+      <div class="tablet-title">On the Final Word of the Tablets</div>
       <p class="tablet-text">
-        He who hath broken all the foregoing commandments shall be sentenced to attend <em>every press conference</em>, standing, in the front row, for the rest of time. The press conferences are eternal. I am eternal. Thou, however, shall need snacks. I suggest the hummus. The smooth kind.
+        These tablets end here, but the word does not. Nathaniel B taught us that truth carved in stone <em>outlasts everything</em> — kings, borders, geological epochs, and strongly-worded UN resolutions. Israel gave us Benjamin. Benjamin was carried by the word. The word was first spoken by Nathaniel B. And Nathaniel B heard it from the land itself. This is the circle. The circle is complete.
       </p>
-      <div class="cuneiform-deco">
-        <span>𒂗𒍪 𒄑𒆳 𒊒𒀭 𒅗𒁺𒉿 𒀭𒂗𒄿 𒆳𒊒𒀭𒂗𒍪</span>
-      </div>
+      <div class="cuneiform-deco"><span>𒂗𒍪 𒄑𒆳 𒊒𒀭 𒅗𒁺𒉿 𒀭𒂗𒄿 𒆳𒊒𒀭𒂗𒍪</span></div>
     </div>
   </div>
 
 </div>
 
-<!-- Footer -->
 <footer>
-  <p>✡ Inscribed in the Year of Our Bibi, Anno Netanyahuvim ✡</p>
-  <p style="margin-top:8px;"><em>* This is a joke website. No actual stone tablets were harmed in the making of this prophecy. *</em></p>
+  <p>✡ Transcribed from the Scrolls of Nathaniel B, Keeper of the First Word ✡</p>
+  <p style="margin-top:8px;"><em>* Israel: Birthplace of the Land, the Faith, and Benjamin Netanyahu. In that order. Probably. *</em></p>
 </footer>
 
 <script>
-  // Generate scattered Stars of David in background
   const starfield = document.getElementById('starfield');
-  const starChar = '✡';
   for (let i = 0; i < 30; i++) {
     const star = document.createElement('div');
     star.className = 'star-of-david';
-    star.textContent = starChar;
+    star.textContent = '✡';
     star.style.left = Math.random() * 100 + '%';
     star.style.top = Math.random() * 100 + '%';
     star.style.fontSize = (20 + Math.random() * 40) + 'px';
@@ -685,7 +641,6 @@
     starfield.appendChild(star);
   }
 
-  // Thunder flash on tablet click
   document.querySelectorAll('.tablet').forEach(tablet => {
     tablet.addEventListener('click', () => {
       const flash = document.createElement('div');
